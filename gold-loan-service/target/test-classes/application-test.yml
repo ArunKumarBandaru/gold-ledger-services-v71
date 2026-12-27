@@ -1,0 +1,20 @@
+# Used only by the automated tests. Needs an EMPTY PostgreSQL database whose name ends with _test
+# (create it once:  createdb -U postgres gold_loan_test). The tests refuse to run on any other database.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/gold_loan_test?currentSchema=swarna_khata}
+    username: ${TEST_DB_USER:postgres}
+    password: ${TEST_DB_PASSWORD:123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:test-schema.sql
+file:
+  gold-upload-dir: target/test-uploads
+app:
+  admin-notify-email: owner@test.local
+  alerts:
+    cron: "-"

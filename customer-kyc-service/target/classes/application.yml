@@ -1,0 +1,49 @@
+server:
+  forward-headers-strategy: framework
+  port: 8081
+spring:
+  application:
+    name: customer-kyc-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gold_loan_db?currentSchema=swarna_khata}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    schemas: swarna_khata
+    locations: classpath:db/migration
+  cache:
+    type: caffeine
+    cache-names:
+      - allCustomers
+      - customerById
+      - customerSearch
+      - usersList
+      - userByUsername
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=10m
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+file:
+  upload-dir: ${UPLOAD_DIR:./uploads/id_proofs}
+
+app:
+  # Email (SMTP). Leave MAIL_HOST empty to run without email: sign-up / login codes are then printed in the server log.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    from: ${MAIL_FROM:}
+  # Comma-separated addresses that get "new sign-up" notices (active admins with an email are added automatically)
+  admin-notify-email: ${ADMIN_NOTIFY_EMAIL:}
+  # E-mail address given to the built-in admin "arun" at start-up (login codes are sent there)
+  admin-login-email: ${ADMIN_LOGIN_EMAIL:}
+  # true (default) = every login needs the e-mailed code, for users that have an e-mail address and when e-mail is set up
+  login-otp-required: ${LOGIN_OTP_REQUIRED:true}

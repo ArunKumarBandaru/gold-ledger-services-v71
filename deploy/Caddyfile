@@ -1,0 +1,14 @@
+# One public address; Caddy gets and renews the HTTPS certificate by itself.
+{$SITE_ADDRESS:localhost} {
+	encode gzip
+	request_body {
+		max_size 12MB
+	}
+	@kyc path /api/auth/* /api/customers /api/customers/*
+	handle @kyc {
+		reverse_proxy kyc:8081
+	}
+	handle {
+		reverse_proxy loan:8082
+	}
+}

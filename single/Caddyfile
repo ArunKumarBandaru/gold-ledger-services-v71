@@ -1,0 +1,17 @@
+{
+	auto_https off
+	admin off
+}
+:8080 {
+	encode gzip
+	request_body {
+		max_size 12MB
+	}
+	@kyc path /api/auth/* /api/customers /api/customers/*
+	handle @kyc {
+		reverse_proxy 127.0.0.1:8081
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8082
+	}
+}

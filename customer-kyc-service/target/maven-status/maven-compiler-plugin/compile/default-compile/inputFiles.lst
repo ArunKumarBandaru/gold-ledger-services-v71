@@ -1,0 +1,17 @@
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\auth\Passwords.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\auth\SessionFilter.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\auth\SessionTokens.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\controller\AuthController.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\controller\CustomerController.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\CustomerKycServiceApplication.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\entity\AppUser.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\entity\Customer.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\entity\EmailOtp.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\repository\AppUserRepository.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\repository\CustomerRepository.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\repository\EmailOtpRepository.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\service\AdminEmailBootstrap.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\service\EmailDomainCheck.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\service\MailService.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\service\OtpService.java
+C:\Users\ADMIN\Documents\JavaApp\gold-ledger-services-v71\customer-kyc-service\src\main\java\com\swarnakhata\kyc\service\OwnerNotifier.java

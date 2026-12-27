@@ -1,0 +1,60 @@
+server:
+  forward-headers-strategy: framework
+  port: 8082
+spring:
+  application:
+    name: gold-loan-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gold_loan_db?currentSchema=swarna_khata}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:123}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  cache:
+    type: caffeine
+    cache-names:
+      - allLoans
+      - loansByYear
+      - loansByDay
+      - loansCreatedByDay
+      - loansByCustomer
+      - auditLogs
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=5m
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+file:
+  gold-upload-dir: ${UPLOAD_DIR:./uploads/gold_images}
+
+customer:
+  service:
+    url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
+
+app:
+  # Partial payments are switched off for now; PARTIAL_PAYMENTS_ENABLED=true turns them back on
+  partial-payments-enabled: ${PARTIAL_PAYMENTS_ENABLED:false}
+  # Public address of this app, used in the links inside e-mails (e.g. the delete-approval link)
+  public-base-url: ${PUBLIC_BASE_URL:http://localhost:8082}
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USER:}
+    password: ${MAIL_PASSWORD:}
+    from: ${MAIL_FROM:}
+  # Comma-separated. Gets "approve this permanent delete" e-mails (active admins with an e-mail are added too)
+  admin-notify-email: ${ADMIN_NOTIFY_EMAIL:}
+  alerts:
+    # Owner's address. The "one year crossed" and "Amount limit is crossed" e-mails go ONLY here.
+    email-to: ${ALERT_EMAIL_TO:}
+    cron: ${ALERT_CRON:0 0 9 * * *}
+    # Fixed 24K gold price per gram in rupees. When set, the online rate is not used.
+    manual-rate-per-gram-24k: ${GOLD_RATE_PER_GRAM_24K:}
+    # Added to the online rate, e.g. 6 = +6% for duty/GST on top of the spot price. Can be negative.
+    rate-adjust-percent: ${ALERT_GOLD_RATE_ADJUST_PERCENT:0}
+    # true = a "22K" item is valued at 22/24 of the 24K rate (read from the item description)
+    use-karat: ${ALERT_USE_KARAT:true}
+    rate-url: ${GOLD_RATE_URL:https://xaus.com/api/v1/spot?currency=INR&unit=gram&compact=1}

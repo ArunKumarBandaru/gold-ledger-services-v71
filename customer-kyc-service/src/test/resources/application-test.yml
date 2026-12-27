@@ -1,0 +1,11 @@
+# Used only by the automated tests. Needs an EMPTY PostgreSQL database whose name ends with _test
+# (create it once:  createdb -U postgres kyc_test). Flyway builds the whole schema (V1..V15) in it.
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/kyc_test?currentSchema=swarna_khata}
+    username: ${TEST_DB_USER:postgres}
+    password: ${TEST_DB_PASSWORD:123}
+file:
+  upload-dir: target/test-uploads
+app:
+  admin-notify-email: owner@test.local
